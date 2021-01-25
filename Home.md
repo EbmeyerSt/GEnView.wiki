@@ -34,6 +34,24 @@ the `--assemblies` option specifies that these are assemblies stored at the NCBI
 
 ***
 **STEP 2**
+
 ***
 
-Now we extract the identified genetic environments
+Now we extract the protein coding genes and their genetic environments from the genomes where the target gene of the translated protein was identified with an 80% identity threshold:
+
+`python /path/to/genview/genview_extract.py -genes 'per' -o /path/to/output/directory/ -db /path/to/database/context_db_flank.db -id 80`
+
+the path to context_db_flank.db is the path to the output of `genview_create_db.py`
+
+This will create a directory named per_80_analysis in the specified output folder, containing a multifasta file with the extracted genes and their genetic environments.
+
+***
+**STEP 3**
+
+***
+The final step is the phylogeny based visualization of the sequences:
+
+`python /path/to/genview/genview_visualize.py -db /path/to/database/context_db_flank.db -o /path/to/genview_extract_output/per_80_analysis/
+`
+
+This will generate the output files described in the README.txt on the main page, e.g a visualization of the sequences and metadata on the genes and their genetic environments.
