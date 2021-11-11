@@ -47,3 +47,5 @@ genview-visualize creates a phylogeny based visualization of the sequences:
 `
 
 This will generate the output files in `/path/to/genview_output_directory/per_80_analysis/`, as described in the README.txt on the main page, e.g a visualization of the sequences and metadata on the genes and their genetic environments.
+
+You can now compare the PER-1 gene loci in your browser, e.g by using `firefox /path/to/genview_output_directory/per_80_analysis/interactive_visualization.html`
