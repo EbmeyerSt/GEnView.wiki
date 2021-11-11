@@ -2,7 +2,7 @@ Welcome to the GEnView tutorial!
 
 In this example, we'll walk you through the process of visualizing a genes genetic environment in several genomes using the GEnView pipeline.
 
-**STEP 2 - genview-makedb**
+**STEP 1 - genview-makedb**
 ***
 
 *Downloading genomes from NCBI by specifying taxa:*
@@ -38,7 +38,7 @@ GCA_008017875.1
 the `--assemblies` option specifies that these are assemblies stored at the NCBI Assembly Database, not plasmids. If you want to include plasmids from the NCBI Nucleotide database, specify `--plasmids` as well.
 
 
-**STEP 3 - genview-visualize**
+**STEP 2 - genview-visualize**
 
 ***
 genview-visualize creates a phylogeny based visualization of the sequences:
