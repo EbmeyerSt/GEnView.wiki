@@ -2,7 +2,7 @@ Welcome to the GEnView tutorial!
 
 In this example, we'll walk you through the process of visualizing a genes genetic environment in several genomes using the GEnView pipeline.
 
-**STEP 1 - genview-makedb**
+**STEP 2 - genview-makedb**
 ***
 
 *Downloading genomes from NCBI by specifying taxa:*
