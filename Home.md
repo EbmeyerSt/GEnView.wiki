@@ -9,12 +9,12 @@ In this example, we'll walk you through the process of visualizing a genes genet
 
 The target genes are coding for the PER-1 family beta-lactamases. The first command would thus be:
 
-`genview-makedb -d /path/to/output_directory -db /path/to/input/PER.fna -p 10 -id 80 -scov 80 --taxa 'rheinheimera' -split 5 --assemblies
+`genview-makedb -d /path/to/output_directory -db /path/to/input/PER.fna -p 10 -id 80 -scov 80 --taxa 'rheinheimera' --assemblies
 `
 
 Alternatively, if you already know which genomes you want to compare, you can provide a list with GenBank accessions using --acc_list:*
 
-`genview-makedb -d /path/to/output_directory -db /path/to/input/PER.fna -p 10 -id 80 -scov 80 --acc_list /path/to/accessions/accession_list.txt -split 5 --assemblies`
+`genview-makedb -d /path/to/output_directory -db /path/to/input/PER.fna -p 10 -id 80 -scov 80 --acc_list /path/to/accessions/accession_list.txt --assemblies`
 
 *File explanations*
 
