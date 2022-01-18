@@ -37,6 +37,7 @@ GCA_008017875.1
 
 the `--assemblies` option specifies that these are assemblies stored at the NCBI Assembly Database, not plasmids. If you want to include plasmids from the NCBI Nucleotide database, specify `--plasmids` as well.
 
+The product of this command is the SQLite database file 'genview_database.db'. It contains all identified instances of the target gene, which genome it is found in and the genes that were predicted and annotated in its genetic environment. The database can be viewed with any SQLite compatible database viewer (e.g. 'DB browser for SQLite').
 
 **STEP 2 - genview-visualize**
 
@@ -49,4 +50,9 @@ genview-visualize creates a phylogeny based visualization of the sequences:
 This will generate the output files in `/path/to/genview_output_directory/per_80_analysis/`, as described in the README.txt on the main page, e.g a visualization of the sequences and metadata on the genes and their genetic environments.
 
 You can now compare the PER-1 gene loci in your browser, e.g by using `firefox /path/to/genview_output_directory/per_80_analysis/interactive_visualization.html`
+
+It will look like this
+![Genview interactive visualization](https://www.dropbox.com/s/p6xio2bse673kpm/genview_example.png?dl=0)
+
+You can inspect specific sequences closer through clicking on a given gene sequence
 
