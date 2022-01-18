@@ -52,7 +52,9 @@ This will generate the output files in `/path/to/genview_output_directory/per_80
 You can now compare the PER-1 gene loci in your browser, e.g by using `firefox /path/to/genview_output_directory/per_80_analysis/interactive_visualization.html`
 
 It will look like this
-![Genview interactive visualization](https://www.dropbox.com/s/p6xio2bse673kpm/genview_example.png?dl=0)
+
+<img width="959" alt="genview_example" src="https://user-images.githubusercontent.com/11669686/149944037-75b19b64-1231-4f41-85ac-2aeb7a385260.png">
+
 
 You can inspect specific sequences closer through clicking on a given gene sequence
 
