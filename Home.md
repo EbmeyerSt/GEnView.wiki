@@ -51,10 +51,21 @@ This will generate the output files in `/path/to/genview_output_directory/per_80
 
 You can now compare the PER-1 gene loci in your browser, e.g by using `firefox /path/to/genview_output_directory/per_80_analysis/interactive_visualization.html`
 
-It will look like this
+It will look like this, with your target gene marked in red.
 
 <img width="959" alt="genview_example" src="https://user-images.githubusercontent.com/11669686/149944037-75b19b64-1231-4f41-85ac-2aeb7a385260.png">
 
 
-You can inspect specific sequences closer through clicking on a given gene sequence
+You can inspect specific sequences closer through clicking on a given gene sequence:
+
+
+<img width="958" alt="genview_example1" src="https://user-images.githubusercontent.com/11669686/149945913-2d43d2e1-82f9-4237-8dee-daa026c95355.png">
+
+This will give you access to the nucleotide sequence of the respective gene. 
+
+
+Clicking on the line between single genes will give you access to the complete sequence surrounding your target gene:
+
+
+<img width="958" alt="genview_example2" src="https://user-images.githubusercontent.com/11669686/149945942-219fd77c-1b26-4943-b0bc-1c1620ff4c95.png">
 
