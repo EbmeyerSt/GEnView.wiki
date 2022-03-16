@@ -44,7 +44,7 @@ The product of this command is the SQLite database file 'genview_database.db'. I
 ***
 genview-visualize creates a phylogeny based visualization of the sequences:
 
-`genview-visualize -db genview_database.db -o /path/to/genview_output_directory/per_80_analysis/
+`genview-visualize -db genview_database.db -o /path/to/genview_output_directory/per_80_analysis/ -id 80 -gene 'per'
 `
 
 This will generate the output files in `/path/to/genview_output_directory/per_80_analysis/`, as described in the README.txt on the main page, e.g a visualization of the sequences and metadata on the genes and their genetic environments.
