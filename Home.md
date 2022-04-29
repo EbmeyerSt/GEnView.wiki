@@ -13,6 +13,7 @@ The target genes to search for in the publicly avaliable *(Para)Rheinheimera* ge
 `genview-makedb -d /path/to/target_directory -db /storage/path/to/reference_db/protein_fasta_protein_homolog_model.fasta -p 20 -id 80 -scov 80 --taxa 'rheinheimera' 'pararheinheimera' --assemblies --plasmids --log --uniprot_db path/to/uniprotKB.dmnd
 `
 
+
 In case you run genview-makedb for the first time, you will not have yet downloaded the database specified with the `--uniprot_db` flag. If you do not specify --uniprot_db and GEnView will prompt you to download the database in the beginning of the run. Due to bandwith issues at the database storage location, please specify --uniprot_db with the path to the uniprotKB.dmnd file on subsequent runs.
 
 
@@ -110,6 +111,7 @@ Clicking on the line between single genes will give you access to the complete s
 
 <img width="958" alt="genview_example2" src="https://user-images.githubusercontent.com/11669686/149945942-219fd77c-1b26-4943-b0bc-1c1620ff4c95.png">
 
+
 *2.3 Customizing visualization colors*
 
 The colors of specific sequences can be customized using genviews `--custom-colors` flag.
@@ -122,7 +124,10 @@ transferase     transferase     rgb(102,204,0)
 
 Running `genview-visualize -gene per -db /path/to/genview_database.db -id 70 --custom_colors custom_colors.txt` now results in the following visualization:
 
+
+
  
+<img width="947" alt="genview_custom" src="https://user-images.githubusercontent.com/11669686/165948908-d52c9516-2ea6-42ce-a473-1aca764caa5d.png">
 
 
 
