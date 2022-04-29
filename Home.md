@@ -111,15 +111,15 @@ Clicking on the line between single genes will give you access to the complete s
 
 <img width="958" alt="genview_example2" src="https://user-images.githubusercontent.com/11669686/149945942-219fd77c-1b26-4943-b0bc-1c1620ff4c95.png">
 
-
+  
 *2.3 Customizing visualization colors*
 
 The colors of specific sequences can be customized using genviews `--custom-colors` flag.
 In the visualizations above, we have identified several genes coding for transferases and transporter proteins. We want to color the transferases in green, the transporters in pink and the target gene (per-) in blue. `custom_colors.txt` is a text file that contains coloring instructions for specific annotated sequences. The values in each row are tab separated. Each row contains the following items: geneclass\tkeyword1,keyword2,...,keywordN\trgb_colorcode. 'geneclass' is a name of your choice.
 The file described above would look like this:
 
-target  per-    rgb(0,128,255)
-mfs     transporter,mfs rgb(255,0,127)
+target  per-    rgb(0,128,255)  
+mfs     transporter,mfs rgb(255,0,127)  
 transferase     transferase     rgb(102,204,0)
 
 Running `genview-visualize -gene per -db /path/to/genview_database.db -id 70 --custom_colors custom_colors.txt` now results in the following visualization:
