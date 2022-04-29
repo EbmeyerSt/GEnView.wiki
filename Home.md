@@ -7,7 +7,7 @@ In this example, we'll walk you through the process of visualizing a genes genet
 **STEP 1 - genview-makedb**
 ***
 
-*Downloading and searching genomes/plasmids from NCBI by specifying taxa:*
+*1.1 Downloading and searching genomes/plasmids from NCBI by specifying taxa:*
 
 The target genes to search for in the publicly avaliable *(Para)Rheinheimera* genomes and plasmids are antibiotic resistance genes from https://card.mcmaster.ca/. The first command would thus be:
 
@@ -16,13 +16,13 @@ The target genes to search for in the publicly avaliable *(Para)Rheinheimera* ge
 
 In case you run genview-makedb for the first time, you will not have yet downloaded the database specified with the `--uniprot_db` flag. If you do not specify --uniprot_db and GEnView will prompt you to download the database in the beginning of the run. Due to bandwith issues at the database storage location, please specify --uniprot_db with the path to the uniprotKB.dmnd file on subsequent runs.
 
-*Downloading genome assemblies/plasmids by accession number*
+*1.2 Downloading genome assemblies/plasmids by accession number*
 
 If you have specific genomes to search for target genes in mind, you can supply a file containing these accession number with the --accession flag
 
 `genview-makedb -d /path/to/target_directory -db /storage/path/to/reference_db/protein_fasta_protein_homolog_model.fasta -p 20 -id 80 -scov 80 --accessions /path/to/accessions/accessions.txt --log --uniprot_db path/to/uniprotKB.dmnd --assemblies`
 
-*Searching local sequences*
+*1.3 Searching local sequences*
 
 If you have local sequences that you want to search for your target gene, you can specify the path the those sequences in fasta format using `--local`
 
@@ -30,7 +30,7 @@ If you have local sequences that you want to search for your target gene, you ca
 
 Make sure that the headers of your local sequences are as simple as possible and do not contain special characters. If spaces are present, headers will be split at first space, and the first element of the resulting list (plus an id added by genview) will be used to identify the respective sequence.
 
-*Updating a database*
+*1.4 Updating a database*
 
 Since version 0.2, you also have the possibility to add new genomes to an existing database using the `--update` flag.
 
