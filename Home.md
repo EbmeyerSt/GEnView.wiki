@@ -82,7 +82,7 @@ To for example visualize the PER-type genes in the previously created database c
 
 Once the the run is done, `genview-visualize` will print the location of the output file.
 
-*2.2 Visualizing only sequences that are less than 95% similar in sequence identity
+*2.2 Visualizing only sequences that are less than 95% similar in sequence identity*
 
 If you want to only visualize sequences that are more than 5% dissimilar (basically removing duplicates), you can use the `--compress` flag
 
