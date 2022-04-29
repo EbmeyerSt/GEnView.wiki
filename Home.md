@@ -76,7 +76,7 @@ Once you have created a genview database, `genview-visualize` creates a phylogen
 
 To for example visualize the PER-type genes in the previously created database containing the *Rheinheimera/Pararheinheimera* genomes, run:
 
-`genview-visualize -gene fox -db /path/to/genview_database.db -id 80`
+`genview-visualize -gene 'per-' -db /path/to/genview_database.db -id 80`
 
 Once the the run is done, `genview-visualize` will print the location of the output file.
 
@@ -84,7 +84,7 @@ Once the the run is done, `genview-visualize` will print the location of the out
 
 If you want to only visualize sequences that are more than 5% dissimilar (basically removing duplicates), you can use the `--compress` flag
 
-`genview-visualize -gene fox -db /path/to/genview_database.db -id 80 --compress`
+`genview-visualize -gene 'per-' -db /path/to/genview_database.db -id 80 --compress`
 
 You can further select the sequences you want to display by the `-taxa` flag. Only target sequences contained in the genomes of the specified taxa will be visualized.
 
@@ -109,4 +109,20 @@ Clicking on the line between single genes will give you access to the complete s
 
 
 <img width="958" alt="genview_example2" src="https://user-images.githubusercontent.com/11669686/149945942-219fd77c-1b26-4943-b0bc-1c1620ff4c95.png">
+
+*2.3 Customizing visualization colors*
+
+The colors of specific sequences can be customized using genviews `--custom-colors` flag.
+In the visualizations above, we have identified several genes coding for transferases and transporter proteins. We want to color the transferases in green, the transporters in pink and the target gene (per-) in blue. `custom_colors.txt` is a text file that contains coloring instructions for specific annotated sequences. The values in each row are tab separated. Each row contains the following items: geneclass\tkeyword1,keyword2,...,keywordN\trgb_colorcode. 'geneclass' is a name of your choice.
+The file described above would look like this:
+
+target  per-    rgb(0,128,255)
+mfs     transporter,mfs rgb(255,0,127)
+transferase     transferase     rgb(102,204,0)
+
+Running `genview-visualize -gene per -db /path/to/genview_database.db -id 70 --custom_colors custom_colors.txt` now results in the following visualization:
+
+ 
+
+
 
