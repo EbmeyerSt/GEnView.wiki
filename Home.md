@@ -1,5 +1,3 @@
-# CURRENTLY UNDER RECONSTRUCTION
-
 Welcome to the GEnView tutorial!
 
 In this example, we'll walk you through the process of visualizing a genes genetic environment in several genomes using the GEnView pipeline. Our goal is to identify and visualize the PER-type resistance genes in the genera *Rheinheimera* and *Pararheinheimera*.
@@ -94,7 +92,7 @@ This will generate the output files in `/path/to/genview_output_directory/per_80
 
 You can now compare the PER-1 gene loci in your browser, e.g by using `firefox /path/to/genview_output_directory/per_80_analysis/interactive_visualization.html`
 
-It will look like this, with your target gene marked in red.
+It will look like this, with your target gene marked in red (default, you can specify custom colors using the `--custom_colors` flag).
 
 <img width="959" alt="genview_example" src="https://user-images.githubusercontent.com/11669686/149944037-75b19b64-1231-4f41-85ac-2aeb7a385260.png">
 
