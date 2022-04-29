@@ -13,11 +13,14 @@ The target genes to search for in the publicly avaliable *(Para)Rheinheimera* ge
 
 `genview-makedb -d /path/to/target_directory -db /storage/path/to/reference_db/protein_fasta_protein_homolog_model.fasta -p 20 -id 80 -scov 80 --taxa 'rheinheimera' 'pararheinheimera' --assemblies --plasmids --log --uniprot_db path/to/uniprotKB.dmnd
 `
+
 In case you run genview-makedb for the first time, you will not have yet downloaded the database specified with the `--uniprot_db` flag. If you do not specify --uniprot_db and GEnView will prompt you to download the database in the beginning of the run. Due to bandwith issues at the database storage location, please specify --uniprot_db with the path to the uniprotKB.dmnd file on subsequent runs.
 
 If you have specific genomes to search for target genes in mind, you can supply a file containing these accession number with the --accession flag
 
 `genview-makedb -d /path/to/target_directory -db /storage/path/to/reference_db/protein_fasta_protein_homolog_model.fasta -p 20 -id 80 -scov 80 --accessions /path/to/accessions/accessions.txt --log --uniprot_db path/to/uniprotKB.dmnd --assemblies`
+
+Since version 0.2, you also have the possibility to add new genomes to an existing database using the `--update` flag
 
 *File explanations*
 
@@ -26,7 +29,7 @@ If you have specific genomes to search for target genes in mind, you can supply 
 \>PER-1  
 MNVIIKAVVTASTLLMVSFSSFETSAQSPLLKEQIESIVIGKKATVGVAVWGPDDLEPLLINPFEKFPMQSVFKLHLAMLVLHQVDQGKLDLNQTVIVNRAKVLQNTWAPIMKAYQGDEFSVPVQQLLQYSVSHSDNVACDLLFELVGGPAALHDYIQSMGIKETAVVANEAQMHADDQVQYQNWTSMKGAAEILKKFEQKTQLSETSQALLWKWMVETTTGPERLKGLLPAGTVVAHKTGTSGIKAGKTAATNDLGIILLPDGRPLLVAVFVKDSAESSRTNEAIIAQVAQTAYQFELKKLSALSPN
 
-The header line for each protein sequence should be as simple as possible, and not contain '|'. As gene sequences will be extracted from the database by name, the amino acid sequences of translated genes you want to visualize together should have similar names, for example: Different variants of PER-type beta-lactamases should be named PER-1, PER-2 and PER-6, and extracted from the database later using the common name PER. If you only want to extract e.g PER-1, 
+The header line for each protein sequence should be as simple as possible, and not contain '|'. As gene sequences will be extracted from the database by name by `genview-visualize`, the amino acid sequences of translated genes you want to visualize together should have similar names, for example: Different variants of PER-type beta-lactamases should be named PER-1, PER-2 and PER-6, and extracted from the database later using `-gene per` PER. If you only want to extract e.g PER-1, you would specify 'PER-1' under the `-gene` flag when using `genview-visualize`.
 
 `/path/to/accessions/accession_list.txt` is a file containing the genbank accessions of the assemblies/plasmids you want to search, one accession per line. Example:
 
