@@ -1,4 +1,4 @@
-Welcome to the GEnView tutorial! #CURRENTLY UNDER RECONSTRUCTION*
+Welcome to the GEnView tutorial! #CURRENTLY UNDER RECONSTRUCTION
 
 In this example, we'll walk you through the process of visualizing a genes genetic environment in several genomes using the GEnView pipeline. Our goal is to identify and visualize the PER-type resistance genes in the genera *Rheinheimera* and *Pararheinheimera*.
 
