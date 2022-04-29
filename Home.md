@@ -4,7 +4,7 @@ Welcome to the GEnView tutorial!
 
 In this example, we'll walk you through the process of visualizing a genes genetic environment in several genomes using the GEnView pipeline. Our goal is to identify and visualize the PER-type resistance genes in the genera *Rheinheimera* and *Pararheinheimera*.
 
-**STEP 1 - genview-makedb**
+**Step 1 - genview-makedb**
 ***
 
 
@@ -38,9 +38,9 @@ Make sure that the headers of your local sequences are as simple as possible and
 
 Since version 0.2, you also have the possibility to add new genomes to an existing database using the `--update` flag.
 
-`genview-makedb -d /path/to/target_directory -db /storage/path/to/reference_db/protein_fasta_protein_homolog_model.fasta -id 80 -scov 80 --taxa 'Aeromonas allosaccharophila' --assemblies --uniprot_db path/to/uniprotKB.dmnd --update`
+`genview-makedb -d /path/to/target_directory -db /storage/path/to/reference_db/protein_fasta_protein_homolog_model.fasta -id 80 -scov 80 --taxa 'pararheinheimera' --assemblies --uniprot_db path/to/uniprotKB.dmnd --update`
 
-In this case, you would specify the target directory of a previous genview run under -d. The database contained in the directory will then be updated with the specified sequences (in this case all target genes found in the genomes of *A. allosaccharophila*)
+In this case, you would specify the target directory of a previous genview run under -d. The database contained in the directory will then be updated with the specified sequences (in this case all target genes found in the genomes of *Pararheinheimera* species)
 
 *File explanations*
 
@@ -65,13 +65,30 @@ the `--assemblies` option specifies that these are accession numbes for assembli
 
 The product of this command is the SQLite database file 'genview_database.db'. It contains all identified instances of the target gene, which genome it is found in and the genes that were predicted and annotated in its genetic environment. The database can be viewed with any SQLite compatible database viewer (e.g. 'DB browser for SQLite').
 
-**STEP 2 - genview-visualize**
+**Step 2 - genview-visualize**
 
 ***
-genview-visualize creates a phylogeny based visualization of the sequences:
 
-`genview-visualize -db genview_database.db -o /path/to/genview_output_directory/per_80_analysis/ -id 80 -gene 'per'
+*2.1 visualizing all sequences containing the target gene*
+
+Once you have created a genview database, `genview-visualize` creates a phylogeny based visualization of the selected target gene locus:
+
+`genview-visualize -db /path/to/genview_database.db -id 80 -gene 'your_target_gene_name'
 `
+
+To for example visualize the PER-type genes in the previously created database containing the *Rheinheimera/Pararheinheimera* genomes, run:
+
+`genview-visualize -gene fox -db /path/to/genview_database.db -id 80`
+
+Once the the run is done, `genview-visualize` will print the location of the output file.
+
+*2.2 Visualizing only sequences that are less than 95% similar in sequence identity
+
+If you want to only visualize sequences that are more than 5% dissimilar (basically removing duplicates), you can use the `--compress` flag
+
+`genview-visualize -gene fox -db /path/to/genview_database.db -id 80 --compress`
+
+You can further select the sequences you want to display by the `-taxa` flag. Only target sequences contained in the genomes of the specified taxa will be visualized.
 
 This will generate the output files in `/path/to/genview_output_directory/per_80_analysis/`, as described in the README.txt on the main page, e.g a visualization of the sequences and metadata on the genes and their genetic environments.
 
