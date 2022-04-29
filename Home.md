@@ -1,24 +1,25 @@
-Welcome to the GEnView tutorial!
+Welcome to the GEnView tutorial! *CURRENTLY UNDER RECONSTRUCTION*
 
-In this example, we'll walk you through the process of visualizing a genes genetic environment in several genomes using the GEnView pipeline.
+In this example, we'll walk you through the process of visualizing a genes genetic environment in several genomes using the GEnView pipeline. Our goal is to identify and visualize the PER-type resistance genes in the genera *Rheinheimera* and *Pararheinheimera*.
 
 **STEP 1 - genview-makedb**
 ***
 
 *Downloading genomes from NCBI by specifying taxa:*
 
-The target genes are coding for the PER-1 family beta-lactamases. The first command would thus be:
+The target genes to search for in the publicly avaliable *(Para)Rheinheimera* genomes and plasmids are antibiotic resistance genes from https://card.mcmaster.ca/. The first command would thus be:
 
-`genview-makedb -d /path/to/output_directory -db /path/to/input/PER.fna -p 10 -id 80 -scov 80 --taxa 'rheinheimera' --assemblies
+`genview-makedb -d /path/to/target_directory -db /storage/path/to/reference_db/protein_fasta_protein_homolog_model.fasta -p 20 -id 80 -scov 80 --taxa 'rheinheimera' 'pararheinheimera' --assemblies --plasmids --log --uniprot_db path/to/uniprotKB.dmnd
 `
+In case you run genview-makedb for the first time, you will not have yet downloaded the database specified with the `--uniprot_db` flag. If you do not specify --uniprot_db and GEnView will prompt you to download the database in the beginning of the run. Due to bandwith issues at the database storage location, please specify --uniprot_db with the path to the uniprotKB.dmnd file on subsequent runs.
 
-Alternatively, if you already know which genomes you want to compare, you can provide a list with GenBank accessions using --acc_list:*
+If you have specific genomes to search for target genes in mind, you can supply a file containing these accession number with the --accession flag
 
-`genview-makedb -d /path/to/output_directory -db /path/to/input/PER.fna -p 10 -id 80 -scov 80 --acc_list /path/to/accessions/accession_list.txt --assemblies`
+`genview-makedb -d /path/to/target_directory -db /storage/path/to/reference_db/protein_fasta_protein_homolog_model.fasta -p 20 -id 80 -scov 80 --accessions /path/to/accessions/accessions.txt --log --uniprot_db path/to/uniprotKB.dmnd --assemblies`
 
 *File explanations*
 
-`PER.fna` is a fasta or multifasta file, containing the **amino acid sequence** of the protein to investigate, such as:
+`protein_fasta_protein_homolog_model.fasta` is a fasta or multifasta file, containing the **amino acid sequence** of the protein to investigate, such as:
 
 \>PER-1  
 MNVIIKAVVTASTLLMVSFSSFETSAQSPLLKEQIESIVIGKKATVGVAVWGPDDLEPLLINPFEKFPMQSVFKLHLAMLVLHQVDQGKLDLNQTVIVNRAKVLQNTWAPIMKAYQGDEFSVPVQQLLQYSVSHSDNVACDLLFELVGGPAALHDYIQSMGIKETAVVANEAQMHADDQVQYQNWTSMKGAAEILKKFEQKTQLSETSQALLWKWMVETTTGPERLKGLLPAGTVVAHKTGTSGIKAGKTAATNDLGIILLPDGRPLLVAVFVKDSAESSRTNEAIIAQVAQTAYQFELKKLSALSPN
@@ -35,7 +36,7 @@ GCF_003862465.1
 GCA_004005375.1  
 GCA_008017875.1  
 
-the `--assemblies` option specifies that these are assemblies stored at the NCBI Assembly Database, not plasmids. If you want to include plasmids from the NCBI Nucleotide database, specify `--plasmids` as well.
+the `--assemblies` option specifies that these are accession numbes for assemblies stored at the NCBI Assembly Database, not plasmids. If you want to include plasmids from the NCBI Nucleotide database, specify `--plasmids` as well.
 
 The product of this command is the SQLite database file 'genview_database.db'. It contains all identified instances of the target gene, which genome it is found in and the genes that were predicted and annotated in its genetic environment. The database can be viewed with any SQLite compatible database viewer (e.g. 'DB browser for SQLite').
 
